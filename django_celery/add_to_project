@@ -1,0 +1,22 @@
+Установить редис по ссылке https://redis.io/docs/latest/get-started/
+установить pip install redis
+установить  комплект, необходимый для использования Redis и Celery: pip install -U "celery[redis]"
+
+Чтобы просмотреть первые 100 задач в очереди в Redis, выполните:
+redis-cli lrange celery 0 100
+
+Прежде чем Вы начнете создавать нового пользователя, есть загвоздка. Celery - это сервис, и нам нужно его запустить. Откройте новую консоль и введите. На данном этапе мы используем 2 терминала, первый это запущенный Redis, второй это запущенный Celery.
+celery -A django_celery worker --loglevel=info
+Эта команда запустит процесс воркеров Celery.
+
+Для пользователей Windows сначала необходимо установить библиотеку gevent:
+pip install gevent
+
+А для запуска необходимо использовать такую команду:
+celery -A django_celery worker -P gevent --loglevel=info
+
+Откроем еще одну консоль, активируйте соответствующее окружение и запустите службу Celery Beat:
+celery -A django_celery beat
+
+После установки мониторингового инструмента Flower, его можно запустить следующей ниже командой в новом терминале из каталога проекта. Не забываем, что у нас должны быть запущены Django сервер, Celery, Redis, и Celery Beat.
+celery -A django_celery flower
